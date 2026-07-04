@@ -1,0 +1,148 @@
+<Window x:Class="StudentSaver.Windows.AdminLoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Admin Login"
+        Height="700"
+        Width="1100"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <DropShadowEffect x:Key="SoftShadow" BlurRadius="30" ShadowDepth="10" Opacity="0.30"/>
+        <DropShadowEffect x:Key="GlowShadow" BlurRadius="45" ShadowDepth="0" Color="#A7D646" Opacity="0.35"/>
+
+        <Style x:Key="InputBox" TargetType="TextBox">
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="Margin" Value="0,6,0,14"/>
+            <Setter Property="BorderBrush" Value="#B8DDAF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="#FBFFF7"/>
+        </Style>
+
+        <Style x:Key="InputPassword" TargetType="PasswordBox">
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="Margin" Value="0,6,0,14"/>
+            <Setter Property="BorderBrush" Value="#B8DDAF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="#FBFFF7"/>
+        </Style>
+
+        <Style x:Key="DarkButton" TargetType="Button">
+            <Setter Property="Height" Value="52"/>
+            <Setter Property="Background" Value="#315E3E"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="LightButton" TargetType="Button" BasedOn="{StaticResource DarkButton}">
+            <Setter Property="Background" Value="#F7FFF0"/>
+            <Setter Property="Foreground" Value="#315E3E"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="#315E3E">
+        <Ellipse Width="340" Height="340" Fill="#5F9D68" Opacity="0.28"
+                 HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-120,-100,0,0"/>
+
+        <Ellipse Width="280" Height="280" Fill="#A7D646" Opacity="0.25"
+                 HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-80,-80"/>
+
+        <Border Width="860"
+                Height="520"
+                Background="#F7FFF0"
+                CornerRadius="34"
+                Padding="0"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Effect="{StaticResource SoftShadow}">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1.05*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Background="#234B31"
+                        CornerRadius="34,0,0,34"
+                        Padding="34">
+                    <StackPanel VerticalAlignment="Center">
+                        <Border Width="190"
+                                Height="190"
+                                CornerRadius="95"
+                                Background="#ECF7D8"
+                                HorizontalAlignment="Center"
+                                Effect="{StaticResource GlowShadow}">
+                            <Image Source="/Assets/image-removebg-preview (1).png"
+                                   Height="145"
+                                   Stretch="Uniform"/>
+                        </Border>
+
+                        <TextBlock Text="Admin Portal"
+                                   FontSize="38"
+                                   FontWeight="Black"
+                                   Foreground="White"
+                                   TextAlignment="Center"
+                                   Margin="0,28,0,8"/>
+
+                        <TextBlock Text="Secure access for StudentSaver administrators."
+                                   FontSize="16"
+                                   Foreground="#DDEFD0"
+                                   TextAlignment="Center"
+                                   TextWrapping="Wrap"
+                                   LineHeight="24"/>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Grid.Column="1"
+                            Margin="46"
+                            VerticalAlignment="Center">
+                    <TextBlock Text="Welcome Admin"
+                               FontSize="36"
+                               FontWeight="Black"
+                               Foreground="#315E3E"/>
+
+                    <TextBlock Text="Sign in with your admin account"
+                               FontSize="15"
+                               Foreground="#5F7A60"
+                               Margin="0,4,0,28"/>
+
+                    <TextBlock Text="Username or Email"
+                               Foreground="#315E3E"
+                               FontWeight="SemiBold"/>
+
+                    <TextBox x:Name="LoginText"
+                             Style="{StaticResource InputBox}"/>
+
+                    <TextBlock Text="Password"
+                               Foreground="#315E3E"
+                               FontWeight="SemiBold"/>
+
+                    <PasswordBox x:Name="PasswordText"
+                                 Style="{StaticResource InputPassword}"/>
+
+                    <TextBlock x:Name="Msg"
+                               Foreground="DarkRed"
+                               FontWeight="SemiBold"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,12"/>
+
+                    <Button Content="Login as Admin"
+                            Style="{StaticResource DarkButton}"
+                            Click="Login_Click"/>
+
+                    <Button Content="Back"
+                            Style="{StaticResource LightButton}"
+                            Margin="0,12,0,0"
+                            Click="Back_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

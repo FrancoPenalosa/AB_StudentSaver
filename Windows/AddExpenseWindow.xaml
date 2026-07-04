@@ -1,0 +1,127 @@
+﻿<Window x:Class="StudentSaver.Windows.AddExpenseWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Set Allowance"
+        Height="450"
+        Width="540"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent">
+
+    <Window.Resources>
+        <Style x:Key="InputBox" TargetType="TextBox">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Margin" Value="0,4,0,10"/>
+            <Setter Property="BorderBrush" Value="#B7D8A8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="GreenButton" TargetType="Button">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Background" Value="#5F9D68"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="#F7FBEA">
+
+        <!-- Header -->
+        <Grid Height="40" VerticalAlignment="Top" Background="#EAF8C8">
+            <TextBlock Text="Set Allowance"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       Foreground="#5F9D68"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+        </Grid>
+        <Button Content="✕"
+        Width="32"
+        Height="32"
+        FontSize="16"
+        FontWeight="Bold"
+        Background="Transparent"
+        BorderThickness="0"
+        Foreground="#5F9D68"
+        HorizontalAlignment="Right"
+        VerticalAlignment="Top"
+        Click="Close_Click"/>
+        <!-- Card -->
+        <Border Margin="20,55,20,70"
+                Background="#F6FCEB"
+                BorderBrush="#B7D8A8"
+                BorderThickness="1"
+                CornerRadius="15"
+                Padding="18">
+
+            <StackPanel>
+                <TextBlock Text="Allowance Source"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Foreground="#5F9D68"
+                           Margin="0,0,0,14"/>
+
+                <TextBlock Text="Allowance Name:"
+                           Foreground="#5F9D68"/>
+                <TextBox x:Name="AllowanceNameBox"
+                         Style="{StaticResource InputBox}"/>
+
+                <TextBlock Text="Allowance Amount:"
+                           Foreground="#5F9D68"/>
+                <TextBox x:Name="AllowanceAmountBox"
+                         Style="{StaticResource InputBox}"/>
+
+                <TextBlock Text="Receive Every:"
+                           Foreground="#5F9D68"/>
+                <ComboBox x:Name="FrequencyBox"
+                          Height="34"
+                          Margin="0,4,0,10"
+                          SelectedIndex="1"
+                          Foreground="ForestGreen">
+                    
+                    <ComboBoxItem Content="Daily"/>
+                    <ComboBoxItem Content="Weekly"/>
+                    <ComboBoxItem Content="Monthly"/>
+                </ComboBox>
+
+                <TextBlock Text="Budget Limit:"
+                           Foreground="#5F9D68"/>
+                <TextBox x:Name="BudgetLimitBox"
+                         Style="{StaticResource InputBox}"/>
+
+                <TextBlock x:Name="Msg"
+                           Foreground="DarkRed"
+                           FontWeight="SemiBold"
+                           Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Bottom buttons -->
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,25,20">
+
+            <Button Content="Confirm"
+                    Width="110"
+                    Style="{StaticResource GreenButton}"
+                    Click="Save_Click"/>
+            
+
+            <Button Content="Clear"
+                    Width="90"
+                    Margin="12,0,0,0"
+                    Background="Transparent"
+                    Foreground="#5F9D68"
+                    FontWeight="Bold"
+                    BorderThickness="0"
+                    Click="Clear_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

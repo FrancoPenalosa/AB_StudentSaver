@@ -1,0 +1,496 @@
+﻿<Window x:Class="StudentSaver.Windows.DayTransactionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Daily Transactions"
+        Height="780"
+        Width="1360"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F7FBEA">
+
+    <Window.Resources>
+        <DropShadowEffect x:Key="SoftShadow" BlurRadius="18" ShadowDepth="7" Opacity="0.23"/>
+
+        <Style x:Key="SideNavButton" TargetType="Button">
+            <Setter Property="Height" Value="58"/>
+            <Setter Property="Margin" Value="18,12,18,0"/>
+            <Setter Property="FontSize" Value="19"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#4F8E5C"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                        CornerRadius="14"
+                        Padding="12">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="GreenButton" TargetType="Button">
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="Background" Value="#4F8E5C"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Effect" Value="{StaticResource SoftShadow}"/>
+        </Style>
+
+        <Style x:Key="SummaryCard" TargetType="Border">
+            <Setter Property="Background" Value="#F6FCEB"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Margin" Value="6"/>
+            <Setter Property="BorderBrush" Value="#DCECCF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Effect" Value="{StaticResource SoftShadow}"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#FFFEFA" Offset="0"/>
+                <GradientStop Color="#F7FBEA" Offset="0.6"/>
+                <GradientStop Color="#DFF47E" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="285"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- SIDEBAR -->
+        <Border Grid.Column="0"
+                Margin="24,10,12,20"
+                Background="#5F9D68"
+                CornerRadius="12"
+                Padding="18"
+                Effect="{StaticResource SoftShadow}">
+
+            <StackPanel>
+                <Image Source="/Assets/image-removebg-preview (1).png"
+                       Height="205"
+                       Stretch="Uniform"
+                       Margin="0,12,0,24"/>
+
+                <Button Content="Transactions"
+                        Style="{StaticResource SideNavButton}"
+                        Background="#B9E35A"
+                        Foreground="#315E3E"
+                        FontWeight="Bold"
+                        Click="Transactions_Click"/>
+
+                <Button Content="Analytics"
+                        Style="{StaticResource SideNavButton}"
+                        Background="White"
+                        Foreground="#4F8E5C"
+                        Click="Analytics_Click"/>
+
+                <Button Content="Mission"
+                        Style="{StaticResource SideNavButton}"
+                        Background="White"
+                        Foreground="#4F8E5C"
+                        Click="Mission_Click"/>
+
+                <Button Content="Streaks"
+                        Style="{StaticResource SideNavButton}"
+                        Background="White"
+                        Foreground="#4F8E5C"
+                        Click="Streaks_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- MAIN -->
+        <Grid Grid.Column="1" Margin="0,10,24,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="90"/>
+                <RowDefinition Height="130"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- HEADER -->
+            <Grid Grid.Row="0">
+                <StackPanel>
+                    <TextBlock x:Name="WelcomeText"
+                               Text="Welcome back, User!"
+                               FontSize="25"
+                               FontWeight="Black"
+                               Foreground="#3F704B"
+                               Margin="0,0,0,8"/>
+
+                    <Button x:Name="DateButton"
+                            Content="▦   March, 2026   ▼"
+                            Style="{StaticResource GreenButton}"
+                            Width="190"
+                            Height="46"
+                            HorizontalAlignment="Left"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top">
+                    <Button Content="🔔"
+                            Width="62"
+                            Height="62"
+                            Background="#5F9D68"
+                            Foreground="White"
+                            BorderThickness="0"
+                            FontSize="28"/>
+
+                    <Button x:Name="ProfileButton"
+                            Content="U"
+                            Width="62"
+                            Height="62"
+                            Margin="12,0,0,0"
+                            Background="#5F9D68"
+                            Foreground="White"
+                            BorderThickness="0"
+                            FontSize="28"
+                            FontWeight="Bold"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- TOP CARDS -->
+            <UniformGrid Grid.Row="1" Columns="4">
+                <Border Style="{StaticResource SummaryCard}">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="68" Height="68" CornerRadius="34" Background="#5F9D68">
+                            <TextBlock Text="₱" FontSize="38" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Margin="14,0,0,0">
+                            <TextBlock Text="ALLOWANCE:" Foreground="#5F9D68" FontWeight="Black"/>
+                            <TextBlock x:Name="AllowanceText" Text="₱0.00" Foreground="#638C69" FontSize="25" FontWeight="Black"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SummaryCard}">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="68" Height="68" CornerRadius="34" Background="#B895F5">
+                            <TextBlock Text="♙" FontSize="34" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Margin="14,0,0,0">
+                            <TextBlock Text="SAVINGS:" Foreground="#5F9D68" FontWeight="Black"/>
+                            <TextBlock x:Name="SavingsText" Text="₱0.00" Foreground="#638C69" FontSize="25" FontWeight="Black"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SummaryCard}">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="68" Height="68" CornerRadius="34" Background="#E47558">
+                            <TextBlock Text="🛒" FontSize="30" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Margin="14,0,0,0">
+                            <TextBlock Text="SPENT:" Foreground="#5F9D68" FontWeight="Black"/>
+                            <TextBlock x:Name="SpentText" Text="₱0.00" Foreground="#638C69" FontSize="25" FontWeight="Black"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SummaryCard}">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="68" Height="68" CornerRadius="34" Background="#9AD93A">
+                            <TextBlock Text="₱" FontSize="34" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Margin="14,0,0,0">
+                            <TextBlock Text="REMAINING:" Foreground="#5F9D68" FontWeight="Black"/>
+                            <TextBlock x:Name="RemainingText" Text="₱0.00" Foreground="#638C69" FontSize="25" FontWeight="Black"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- CONTENT -->
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.45*"/>
+                    <ColumnDefinition Width="0.95*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- DAILY TRANSACTIONS -->
+                <Border Grid.Column="0"
+                        Background="#F2FAD9"
+                        CornerRadius="9"
+                        Padding="16"
+                        Margin="0,0,12,0"
+                        Effect="{StaticResource SoftShadow}">
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="55"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Content="←"
+                                        Width="42"
+                                        Height="42"
+                                        FontSize="28"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        Foreground="#3F704B"
+                                        Click="Back_Click"/>
+
+                                <TextBlock x:Name="SelectedDateText"
+                                           Text="Transactions for March 6, 2026"
+                                           FontSize="22"
+                                           FontWeight="Bold"
+                                           Foreground="#3F704B"
+                                           VerticalAlignment="Center"
+                                           Margin="8,0,0,0"/>
+                            </StackPanel>
+
+                            <Button Content="Back to Calendar"
+                                    Width="170"
+                                    Height="38"
+                                    HorizontalAlignment="Right"
+                                    Background="White"
+                                    Foreground="#4F8E5C"
+                                    BorderBrush="#DCECCF"
+                                    Click="Back_Click"/>
+                        </Grid>
+
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <TextBlock Text="Income"
+                                           FontSize="18"
+                                           FontWeight="Bold"
+                                           Foreground="#2FA84F"
+                                           Margin="0,0,0,8"/>
+
+                                <ListBox x:Name="IncomeList"
+                                         BorderThickness="0"
+                                         Background="Transparent"
+                                         Margin="0,0,0,18">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="White"
+                                                    CornerRadius="8"
+                                                    Padding="12"
+                                                    Margin="0,4"
+                                                    BorderBrush="#DCECCF"
+                                                    BorderThickness="1">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+
+                                                        <!-- Time -->
+                                                        <ColumnDefinition Width="90"/>
+
+                                                        <!-- Transaction Name -->
+                                                        <ColumnDefinition Width="260"/>
+
+                                                        <!-- Category -->
+                                                        <ColumnDefinition Width="180"/>
+
+                                                        <!-- Amount -->
+                                                        <ColumnDefinition Width="130"/>
+
+                                                        <!-- Three dots -->
+                                                        <ColumnDefinition Width="45"/>
+
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <TextBlock Grid.Column="0"
+                                                               Text="{Binding Time}"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="#315E3E"
+                                                               VerticalAlignment="Center"/>
+
+                                                    <TextBlock Grid.Column="1"
+                                                               Text="{Binding Name}"
+                                                               FontWeight="Bold"
+                                                               FontSize="15"
+                                                               Margin="18,0,0,0"
+                                                               Foreground="#315E3E"
+                                                               VerticalAlignment="Center"
+                                                               TextTrimming="CharacterEllipsis"/>
+
+                                                    <TextBlock Grid.Column="2"
+                                                               Text="{Binding Category}"
+                                                               Foreground="#638C69"
+                                                               Margin="12,0,0,0"
+                                                               VerticalAlignment="Center"
+                                                               TextTrimming="CharacterEllipsis"/>
+                                                    <TextBlock Grid.Column="3" Text="{Binding Amount, StringFormat=+ ₱{0:N2}}" Foreground="#2FA84F" FontWeight="Black"/>
+                                                    <Button Grid.Column="4"
+                                                            Content="⋮"
+                                                            FontSize="22"
+                                                            Background="Transparent"
+                                                            BorderThickness="0"
+                                                            Foreground="#4F8E5C"
+                                                            Tag="{Binding}"
+                                                            Click="EditTransaction_Click"/>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+
+                                <TextBlock Text="Expenses"
+                                           FontSize="18"
+                                           FontWeight="Bold"
+                                           Foreground="#E74C3C"
+                                           Margin="0,0,0,8"/>
+
+                                <ListBox x:Name="ExpenseList"
+                                         BorderThickness="0"
+                                         Background="Transparent">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="White"
+                                                    CornerRadius="8"
+                                                    Padding="12"
+                                                    Margin="0,4"
+                                                    BorderBrush="#FFD8CC"
+                                                    BorderThickness="1">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="80"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="130"/>
+                                                        <ColumnDefinition Width="130"/>
+                                                        <ColumnDefinition Width="60"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <TextBlock Grid.Column="0"
+                                                               Text="{Binding Time}"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="#315E3E"
+                                                               VerticalAlignment="Center"/>
+
+                                                    <TextBlock Grid.Column="1"
+                                                               Text="{Binding Name}"
+                                                               FontWeight="Bold"
+                                                               FontSize="15"
+                                                               Margin="18,0,0,0"
+                                                               Foreground="#315E3E"
+                                                               VerticalAlignment="Center"
+                                                               TextTrimming="CharacterEllipsis"/>
+
+                                                    <TextBlock Grid.Column="2"
+                                                               Text="{Binding Category}"
+                                                               Foreground="#638C69"
+                                                               Margin="12,0,0,0"
+                                                               VerticalAlignment="Center"
+                                                               TextTrimming="CharacterEllipsis"/>
+                                                    <TextBlock Grid.Column="3" Text="{Binding Amount, StringFormat=- ₱{0:N2}}" Foreground="#E74C3C" FontWeight="Black"/>
+                                                    <Button Grid.Column="4"
+                                                            Content="⋮"
+                                                            FontSize="22"
+                                                            Background="Transparent"
+                                                            BorderThickness="0"
+                                                            Foreground="#4F8E5C"
+                                                            Tag="{Binding}"
+                                                            Click="EditTransaction_Click"/>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <Button Grid.Row="2"
+                                Content="+ Add Transaction"
+                                Width="220"
+                                Height="48"
+                                HorizontalAlignment="Right"
+                                Margin="0,12,0,0"
+                                Style="{StaticResource GreenButton}"
+                                Click="AddTransaction_Click"/>
+                    </Grid>
+                </Border>
+
+                <!-- EDIT PANEL -->
+                <Border Grid.Column="1"
+                        Background="#F6FCEB"
+                        CornerRadius="9"
+                        Padding="16"
+                        Effect="{StaticResource SoftShadow}">
+                    <!-- Use a fixed, compact layout so controls always fit the window height -->
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>   <!-- header -->
+                            <RowDefinition Height="*"/>      <!-- fields -->
+                            <RowDefinition Height="Auto"/>   <!-- actions -->
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0"
+                                   Text="Edit Transaction"
+                                   FontSize="22"
+                                   FontWeight="Bold"
+                                   Foreground="#4F8E5C"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,12"/>
+
+                        <StackPanel Grid.Row="1" Margin="4,0,4,0">
+                            <TextBlock Text="Transaction Type" Foreground="#4F8E5C" FontWeight="Bold" FontSize="13"/>
+                            <ComboBox x:Name="EditTypeBox" Height="34" Margin="0,6,0,8">
+                                <ComboBoxItem Content="Income"/>
+                                <ComboBoxItem Content="Expense"/>
+                            </ComboBox>
+
+                            <TextBlock Text="Name" Foreground="#4F8E5C" FontWeight="Bold" FontSize="13"/>
+                            <TextBox x:Name="EditNameBox" Height="34" Margin="0,6,0,8"/>
+
+                            <TextBlock Text="Category" Foreground="#4F8E5C" FontWeight="Bold" FontSize="13"/>
+                            <TextBox x:Name="EditCategoryBox" Height="34" Margin="0,6,0,8"/>
+
+                            <TextBlock Text="Amount" Foreground="#4F8E5C" FontWeight="Bold" FontSize="13"/>
+                            <TextBox x:Name="EditAmountBox" Height="34" Margin="0,6,0,8"/>
+
+                            <TextBlock Text="Note" Foreground="#4F8E5C" FontWeight="Bold" FontSize="13"/>
+                            <TextBox x:Name="EditNoteBox" Height="50" TextWrapping="Wrap" Margin="0,6,0,6"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+                            <Button Content="Delete"
+                                    Width="100"
+                                    Height="40"
+                                    Margin="6"
+                                    Background="Transparent"
+                                    Foreground="#E74C3C"
+                                    BorderThickness="0"
+                                    Click="DeleteTransaction_Click"/>
+
+                            <Button Content="Confirm"
+                                    Width="115"
+                                    Height="40"
+                                    Margin="6"
+                                    Background="#5F9D68"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    Click="ConfirmEdit_Click"/>
+
+                            <Button Content="Clear"
+                                    Width="90"
+                                    Height="40"
+                                    Margin="6"
+                                    Background="Transparent"
+                                    Foreground="#4F8E5C"
+                                    BorderThickness="0"
+                                    Click="ClearEdit_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>     

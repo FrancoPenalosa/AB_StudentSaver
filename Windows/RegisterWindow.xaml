@@ -1,0 +1,219 @@
+﻿<Window x:Class="StudentSaver.Windows.RegisterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Register"
+        Height="780"
+        Width="1360"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <DropShadowEffect x:Key="SoftShadow"
+                          BlurRadius="28"
+                          ShadowDepth="8"
+                          Opacity="0.18"/>
+
+        <Style x:Key="InputBox" TargetType="TextBox">
+            <Setter Property="Height" Value="43"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="Margin" Value="0,3,0,10"/>
+            <Setter Property="BorderBrush" Value="#CFE5C7"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+
+        <Style x:Key="InputPassword" TargetType="PasswordBox">
+            <Setter Property="Height" Value="43"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="Margin" Value="0,3,0,10"/>
+            <Setter Property="BorderBrush" Value="#CFE5C7"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+
+        <Style x:Key="EyeButton" TargetType="Button">
+            <Setter Property="Width" Value="38"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+            <Setter Property="Margin" Value="0,7,7,0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="GreenButton" TargetType="Button">
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="Background" Value="#5F9D68"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="WhiteButton" TargetType="Button" BasedOn="{StaticResource GreenButton}">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#5F9D68"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Image Source="/Assets/Background (2).png" Stretch="Fill"/>
+        <Border Background="#F7FBEA" Opacity="0.90"/>
+
+        <Border Width="900"
+                Height="720"
+                Background="#F6FCEB"
+                CornerRadius="32"
+                Padding="70,35"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Effect="{StaticResource SoftShadow}">
+
+            <StackPanel>
+                <Image Source="/Assets/image-removebg-preview (1).png"
+                       Height="120"
+                       Stretch="Uniform"
+                       Margin="0,0,0,10"/>
+
+                <TextBlock Text="Create Account"
+                           FontSize="44"
+                           FontWeight="Black"
+                           Foreground="#4F8C5A"
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock Text="Start your saving journey with StudentSaver"
+                           FontSize="18"
+                           Foreground="#6E8F70"
+                           HorizontalAlignment="Center"
+                           Margin="0,3,0,22"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Grid.Column="0">
+                        <TextBlock Text="Full Name" Foreground="#4F8C5A" FontWeight="Bold"/>
+                        <TextBox x:Name="FullNameText" Style="{StaticResource InputBox}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="0" Grid.Column="2">
+                        <TextBlock Text="Username" Foreground="#4F8C5A" FontWeight="Bold"/>
+                        <TextBox x:Name="UsernameText" Style="{StaticResource InputBox}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Grid.Column="0">
+                        <TextBlock Text="Email" Foreground="#4F8C5A" FontWeight="Bold"/>
+                        <TextBox x:Name="EmailText" Style="{StaticResource InputBox}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Grid.Column="2">
+                        <TextBlock Text="Occupation" Foreground="#4F8C5A" FontWeight="Bold"/>
+                        <ComboBox x:Name="OccupationBox"
+                                  Height="43"
+                                  FontSize="15"
+                                  Padding="10,6"
+                                  Margin="0,3,0,10"
+                                  BorderBrush="#CFE5C7"
+                                  Background="White"
+                                  SelectedIndex="0"
+                                  Foreground="#4F8C5A">
+                            <ComboBoxItem Content="Student"/>
+                            <ComboBoxItem Content="Student Assistant"/>
+                            <ComboBoxItem Content="Working Student"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Grid.ColumnSpan="3">
+                        <TextBlock Text="Password" Foreground="#4F8C5A" FontWeight="Bold"/>
+
+                        <Grid>
+                            <PasswordBox x:Name="PasswordText"
+                                         Style="{StaticResource InputPassword}"
+                                         Padding="14,8,50,8"
+                                         PasswordChanged="PasswordText_PasswordChanged"/>
+
+                            <TextBox x:Name="PasswordVisibleText"
+                                     Style="{StaticResource InputBox}"
+                                     Padding="14,8,50,8"
+                                     Visibility="Collapsed"
+                                     TextChanged="PasswordVisibleText_TextChanged"/>
+
+                            <Button x:Name="PasswordEyeButton"
+                                    Content="Show"
+                                    Width="55"
+                                    Height="30"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,8,0"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Foreground="#4F8C5A"
+                                    FontWeight="Bold"
+                                    Click="TogglePassword_Click"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="3" Grid.ColumnSpan="3">
+                        <TextBlock Text="Confirm Password" Foreground="#4F8C5A" FontWeight="Bold"/>
+
+                        <Grid>
+                            <PasswordBox x:Name="ConfirmText"
+                                         Style="{StaticResource InputPassword}"
+                                         Padding="14,8,50,8"
+                                         PasswordChanged="ConfirmText_PasswordChanged"/>
+
+                            <TextBox x:Name="ConfirmVisibleText"
+                                     Style="{StaticResource InputBox}"
+                                     Padding="14,8,50,8"
+                                     Visibility="Collapsed"
+                                     TextChanged="ConfirmVisibleText_TextChanged"/>
+
+                            <Button x:Name="ConfirmEyeButton"
+                                    Content="Show"
+                                    Width="55"
+                                    Height="30"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,8,0"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Foreground="#4F8C5A"
+                                    FontWeight="Bold"
+                                    Click="ToggleConfirm_Click"/>
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock x:Name="Msg"
+                           Foreground="DarkRed"
+                           TextWrapping="Wrap"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,8"/>
+
+                <Button Content="Send OTP"
+                        Style="{StaticResource GreenButton}"
+                        Click="Register_Click"/>
+
+                <Button Content="Back to Login"
+                        Style="{StaticResource WhiteButton}"
+                        Margin="0,12,0,0"
+                        Click="Back_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

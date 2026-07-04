@@ -1,0 +1,249 @@
+<Window x:Class="StudentSaver.Windows.AnalyticsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="StudentSaver Analytics"
+        Height="780"
+        Width="1360"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F7FBEA">
+
+    <Window.Resources>
+        <DropShadowEffect x:Key="SoftShadow" BlurRadius="18" ShadowDepth="7" Opacity="0.23"/>
+        <Style x:Key="SideNavButton" TargetType="Button">
+            <Setter Property="Height" Value="58"/>
+            <Setter Property="Margin" Value="18,12,18,0"/>
+            <Setter Property="FontSize" Value="19"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#4F8E5C"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                        CornerRadius="14"
+                        Padding="12">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="GreenButton" TargetType="Button">
+            <Setter Property="Background" Value="#4F8E5C"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Effect" Value="{StaticResource SoftShadow}"/>
+        </Style>
+        <Style x:Key="IconButton" TargetType="Button">
+            <Setter Property="Background" Value="#5F9D68"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="28"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Width" Value="62"/>
+            <Setter Property="Height" Value="62"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style x:Key="SummaryCard" TargetType="Border">
+            <Setter Property="Background" Value="#F6FCEB"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Margin" Value="6"/>
+            <Setter Property="BorderBrush" Value="#DCECCF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Effect" Value="{StaticResource SoftShadow}"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#FFFEFA" Offset="0"/>
+                <GradientStop Color="#F7FBEA" Offset="0.60"/>
+                <GradientStop Color="#DFF47E" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="285"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- LEFT SIDEBAR -->
+        <Border Grid.Column="0" Margin="24,10,12,20" Background="#5F9D68" CornerRadius="12" Padding="18" Effect="{StaticResource SoftShadow}">
+            <StackPanel>
+                <Image Source="/Assets/image-removebg-preview (1).png" Height="205" Stretch="Uniform" Margin="0,12,0,24"/>
+                <Button Content="Transactions"
+        Style="{StaticResource SideNavButton}"
+        Background="White"
+        Foreground="#4F8E5C"
+        Click="Transactions_Click"/>
+
+                <Button Content="Analytics"
+        Style="{StaticResource SideNavButton}"
+        Background="#B9E35A"
+        Foreground="#315E3E"
+        FontWeight="Bold"/>
+
+                <Button Content="Mission"
+        Style="{StaticResource SideNavButton}"
+        Background="White"
+        Foreground="#4F8E5C"
+        Click="Mission_Click"/>
+
+                <Button Content="Streaks"
+        Style="{StaticResource SideNavButton}"
+        Background="White"
+        Foreground="#4F8E5C"
+        Click="Streaks_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- MAIN CONTENT -->
+        <Grid Grid.Column="1" Margin="0,10,24,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="90"/>
+                <RowDefinition Height="130"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- HEADER -->
+            <Grid Grid.Row="0">
+                <StackPanel HorizontalAlignment="Left">
+                    <TextBlock x:Name="WelcomeText" Text="Welcome back, [username]!" FontSize="25" FontWeight="Black" Foreground="#3F704B" Margin="0,0,0,8"/>
+                    <Button x:Name="MonthButton" Content="▦   March, 2026   ▼" Style="{StaticResource GreenButton}" HorizontalAlignment="Left" Width="180" Height="46" FontSize="15" Click="Month_Click"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                    <Button Content="🔔" Style="{StaticResource IconButton}" Click="Notifications_Click"/>
+                    <Button x:Name="ProfileCircleButton" Content="U" Style="{StaticResource IconButton}" Margin="12,0,0,0" Click="Profile_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- SUMMARY CARDS -->
+            <UniformGrid Grid.Row="1" Columns="4">
+                <Border Style="{StaticResource SummaryCard}">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="72"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border Width="68" Height="68" CornerRadius="34" Background="#5F9D68"><TextBlock Text="₱" FontSize="38" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="ALLOWANCE:" Foreground="#5F9D68" FontWeight="Black" FontSize="14"/>
+                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+                                <TextBlock x:Name="AllowanceText" Text="₱0.00" Foreground="#638C69" FontWeight="Black" FontSize="24" VerticalAlignment="Center"/>
+                                <Button Grid.Column="1" Content="⟳" Width="32" Height="32" Background="Transparent" Foreground="#5F9D68" BorderThickness="0" FontSize="20" FontWeight="Bold" Cursor="Hand" Click="Allowance_Click"/>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <Border Style="{StaticResource SummaryCard}"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="72"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Width="68" Height="68" CornerRadius="34" Background="#B895F5"><TextBlock Text="♙" FontSize="34" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Text="SAVINGS:" Foreground="#5F9D68" FontWeight="Black" FontSize="14"/><TextBlock x:Name="SavingsText" Text="₱0.00" Foreground="#638C69" FontWeight="Black" FontSize="25"/></StackPanel></Grid></Border>
+                <Border Style="{StaticResource SummaryCard}"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="72"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Width="68" Height="68" CornerRadius="34" Background="#E47558"><TextBlock Text="🛒" FontSize="30" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Text="SPENT:" Foreground="#5F9D68" FontWeight="Black" FontSize="14"/><TextBlock x:Name="SpentText" Text="₱0.00" Foreground="#638C69" FontWeight="Black" FontSize="25"/></StackPanel></Grid></Border>
+                <Border Style="{StaticResource SummaryCard}"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="72"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Width="68" Height="68" CornerRadius="34" Background="#9AD93A"><TextBlock Text="₱" FontSize="34" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Text="REMAINING:" Foreground="#5F9D68" FontWeight="Black" FontSize="14"/><TextBlock x:Name="RemainingText" Text="₱0.00" Foreground="#638C69" FontWeight="Black" FontSize="25"/></StackPanel></Grid></Border>
+            </UniformGrid>
+
+            <!-- ANALYTICS AREA -->
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.45*"/>
+                    <ColumnDefinition Width="0.95*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Background="#F2FAD9" CornerRadius="9" Padding="16" Margin="0,0,12,0" Effect="{StaticResource SoftShadow}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="42"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0">
+                            <TextBlock x:Name="ChartTitle" Text="Monthly Expense Breakdown" Foreground="#4F8E5C" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button x:Name="PieButton" Content="Pie" Width="80" Height="34" Margin="4" Background="#5F9D68" Foreground="White" BorderThickness="0" Click="Pie_Click"/>
+                                <Button x:Name="BarButton" Content="Bar" Width="80" Height="34" Margin="4" Background="White" Foreground="#4F8E5C" BorderThickness="0" Click="Bar_Click"/>
+                            </StackPanel>
+                        </Grid>
+                        <Canvas x:Name="ChartCanvas" Grid.Row="1" Background="Transparent"/>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1" Background="#5F9D68" CornerRadius="9" Padding="18" Effect="{StaticResource SoftShadow}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Border Background="#F6FCEB" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="View by:" Foreground="#4F8E5C" FontSize="16"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,5,0,12">
+                                        <Button x:Name="PesoButton" Content="₱ Pesos" Width="105" Height="35" Margin="0,0,8,0" Background="White" Foreground="#4F8E5C" BorderThickness="0" Click="Peso_Click"/>
+                                        <Button x:Name="PercentButton" Content="% Percentage" Width="130" Height="35" Background="White" Foreground="#4F8E5C" BorderThickness="0" Click="Percent_Click"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                <ListBox x:Name="CategoryList" Grid.Row="1" BorderThickness="0" Background="Transparent" IsHitTestVisible="False">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="White" CornerRadius="6" Padding="10" Margin="0,4" Effect="{StaticResource SoftShadow}">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding Category}" Foreground="#638C69" FontWeight="SemiBold"/>
+                                                    <TextBlock Grid.Column="1" Text="{Binding DisplayValue}" Foreground="#638C69" FontWeight="SemiBold"/>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Grid>
+                        </Border>
+                        <Button Grid.Row="1" Content="+ Add Transaction" Style="{StaticResource GreenButton}" HorizontalAlignment="Right" Width="220" Height="50" Click="AddExpense_Click"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- MONTH / YEAR POPUP -->
+        <Border x:Name="MonthYearPopup" Panel.ZIndex="1000" Grid.Column="1" Width="320" Height="260" Background="#F6FCEB" CornerRadius="20" Padding="20" BorderBrush="#DCECCF" BorderThickness="1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,95,0,0" Visibility="Collapsed" Effect="{StaticResource SoftShadow}">
+            <StackPanel>
+                <TextBlock Text="Select Month and Year" FontSize="22" FontWeight="Bold" Foreground="#4F8E5C" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                <TextBlock Text="Month"/><ComboBox x:Name="MonthSelectBox" Height="36" Margin="0,5,0,10"><ComboBoxItem Content="January"/><ComboBoxItem Content="February"/><ComboBoxItem Content="March"/><ComboBoxItem Content="April"/><ComboBoxItem Content="May"/><ComboBoxItem Content="June"/><ComboBoxItem Content="July"/><ComboBoxItem Content="August"/><ComboBoxItem Content="September"/><ComboBoxItem Content="October"/><ComboBoxItem Content="November"/><ComboBoxItem Content="December"/></ComboBox>
+                <TextBlock Text="Year"/><TextBox x:Name="YearSelectBox" Height="36" Margin="0,5,0,15"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"><Button Content="Apply" Width="115" Height="38" Margin="5" Background="#5F9D68" Foreground="White" BorderThickness="0" Click="ApplyMonthYear_Click"/><Button Content="Cancel" Width="115" Height="38" Margin="5" Click="CloseMonthYear_Click"/></StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- ALLOWANCE POPUP -->
+        <Border x:Name="AllowancePopup" Panel.ZIndex="999" Grid.Column="1" Width="360" Height="540" Background="#F6FCEB" CornerRadius="20" Padding="20" BorderBrush="#DCECCF" BorderThickness="1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="80,120,0,0" Visibility="Collapsed" Effect="{StaticResource SoftShadow}">
+            <StackPanel>
+                <TextBlock Text="Set Allowance" FontSize="26" FontWeight="Bold" Foreground="#4F8E5C" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                <TextBlock Text="Allowance Name"/><TextBox x:Name="AllowanceNameBox" Height="35" Margin="0,5,0,8"/>
+                <TextBlock Text="Allowance Amount"/><TextBox x:Name="AllowanceAmountBox" Height="35" Margin="0,5,0,8"/>
+                <TextBlock Text="Frequency"/><ComboBox x:Name="AllowanceFrequencyBox" Height="35" Margin="0,5,0,8" SelectedIndex="0"><ComboBoxItem Content="Daily"/><ComboBoxItem Content="Weekly"/><ComboBoxItem Content="Monthly"/></ComboBox>
+                <TextBlock Text="Budget Limit"/><TextBox x:Name="AllowanceBudgetBox" Height="35" Margin="0,5,0,12"/>
+                <TextBlock Text="Delete Existing Allowance" Foreground="#4F8E5C" FontWeight="Bold"/>
+                <ComboBox x:Name="DeleteAllowanceBox" Height="35" DisplayMemberPath="AllowanceName" SelectedValuePath="AllowanceID" Margin="0,5,0,8"/>
+                <Button Content="Delete Selected Allowance" Height="36" Background="#D9534F" Foreground="White" BorderThickness="0" Margin="0,0,0,10" Click="DeleteAllowance_Click"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"><Button Content="Save" Width="120" Height="40" Margin="5" Background="#5F9D68" Foreground="White" BorderThickness="0" Click="SaveAllowance_Click"/><Button Content="Cancel" Width="120" Height="40" Margin="5" Click="CloseAllowance_Click"/></StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- PROFILE PANEL -->
+        <Border x:Name="ProfilePanel" Grid.Column="1" Panel.ZIndex="998" Width="370" Height="520" Background="White" CornerRadius="0,0,18,18" BorderBrush="#DCECCF" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,80,20,0" Visibility="Collapsed" Effect="{StaticResource SoftShadow}">
+            <Grid><Grid.RowDefinitions><RowDefinition Height="50"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                <Grid Background="#EAF8C8"><Button Content="←" Width="45" Height="45" FontSize="30" Background="Transparent" BorderThickness="0" Foreground="#3F704B" HorizontalAlignment="Left" Click="Profile_Click"/><TextBlock Text="My Account" FontSize="24" FontWeight="SemiBold" Foreground="#2F8A3E" HorizontalAlignment="Center" VerticalAlignment="Center"/><TextBlock Text="👤" FontSize="24" Foreground="#3F704B" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,14,0"/></Grid>
+                <StackPanel Grid.Row="1" Margin="20,14,20,0"><TextBlock Text="Welcome Back," FontSize="14" Foreground="#2F8A3E" HorizontalAlignment="Center"/><Border Width="86" Height="86" CornerRadius="43" Background="#5F9D68" HorizontalAlignment="Center" Margin="0,8,0,8"><TextBlock x:Name="ProfileInitialText" Text="U" FontSize="40" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock x:Name="ProfileFirstNameText" Text="User" FontSize="18" FontWeight="SemiBold" Foreground="#2F8A3E" HorizontalAlignment="Center" Margin="0,0,0,22"/><Grid Margin="0,0,0,14"><Grid.ColumnDefinitions><ColumnDefinition Width="115"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="Fullname:" FontSize="16" Foreground="#2F8A3E"/><TextBlock x:Name="ProfileFullNameText" Grid.Column="1" Text="Full Name" FontSize="16" Foreground="#2F8A3E"/></Grid><Grid Margin="0,0,0,25"><Grid.ColumnDefinitions><ColumnDefinition Width="115"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="Occupation:" FontSize="16" Foreground="#2F8A3E"/><TextBlock x:Name="ProfileOccupationText" Grid.Column="1" Text="Student" FontSize="16" Foreground="#2F8A3E"/></Grid><Button Content="👥  Account" FontSize="16" Foreground="#6C9C75" Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Left" Height="38" Click="Account_Click"/><Button Content="⚙  Settings" FontSize="16" Foreground="#6C9C75" Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Left" Height="38"/><Button Content="↪  Sign Out" FontSize="16" Foreground="#6C9C75" Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Left" Height="38" Click="SignOut_Click"/></StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

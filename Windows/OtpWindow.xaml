@@ -1,0 +1,147 @@
+<Window x:Class="StudentSaver.Windows.OtpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="OTP Verification"
+        Height="650"
+        Width="1000"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <DropShadowEffect x:Key="SoftShadow" BlurRadius="22" ShadowDepth="8" Opacity="0.25"/>
+
+        <Style x:Key="OtpBox" TargetType="TextBox">
+            <Setter Property="Height" Value="58"/>
+            <Setter Property="FontSize" Value="28"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="BorderBrush" Value="#CFE5C7"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Margin" Value="0,8,0,12"/>
+        </Style>
+
+        <Style x:Key="GreenButton" TargetType="Button">
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Background" Value="#5F9D68"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="WhiteButton" TargetType="Button" BasedOn="{StaticResource GreenButton}">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#5F9D68"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Image Source="/Assets/Background (2).png" Stretch="Fill"/>
+
+        <Border Background="#F7FBEA" Opacity="0.88"/>
+
+        <Grid Margin="70">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.05*"/>
+                <ColumnDefinition Width="0.95*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- LEFT SIDE -->
+            <StackPanel VerticalAlignment="Center" Margin="20,0,55,0">
+                <TextBlock Text="Almost"
+                           FontSize="56"
+                           FontWeight="Black"
+                           Foreground="#3F704B"/>
+
+                <TextBlock Text="there!"
+                           FontSize="56"
+                           FontWeight="Black"
+                           Foreground="#5F9D68"
+                           Margin="0,-8,0,18"/>
+
+                <TextBlock Text="We sent a 6-digit verification code to your email. Enter it here to finish creating your StudentSaver account."
+                           FontSize="19"
+                           Foreground="#58745D"
+                           TextWrapping="Wrap"
+                           LineHeight="30"
+                           Width="364"/>
+
+                <Border Background="#F6FCEB"
+                        CornerRadius="22"
+                        Padding="22"
+                        Margin="0,35,0,0"
+                        Width="420"
+                        HorizontalAlignment="Left"
+                        Effect="{StaticResource SoftShadow}">
+                    <StackPanel>
+                        <TextBlock Text="Verification reminder"
+                                   Foreground="#4F8E5C"
+                                   FontSize="18"
+                                   FontWeight="Black"
+                                   Margin="0,0,0,8"/>
+
+                        <TextBlock Text="Check your inbox or spam folder if you do not see the OTP message."
+                                   Foreground="#638C69"
+                                   FontSize="16"
+                                   TextWrapping="Wrap"
+                                   LineHeight="24" Width="312"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- OTP CARD -->
+            <Border Grid.Column="1"
+                    Width="430"
+                    Background="#F6FCEB"
+                    CornerRadius="28"
+                    Padding="34"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    Effect="{StaticResource SoftShadow}">
+
+                <StackPanel>
+                    <Image Source="/Assets/Logo.png"
+                           Height="125"
+                           Stretch="Uniform"
+                           Margin="0,0,0,6"/>
+
+                    <TextBlock Text="OTP Verification"
+                               FontSize="34"
+                               FontWeight="Black"
+                               Foreground="#4F8C5A"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock x:Name="InfoText"
+                               Text="Enter the code sent to your email."
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"
+                               Foreground="#6D8B70"
+                               FontSize="15"
+                               Margin="0,8,0,18"/>
+
+                    <TextBox x:Name="OtpText"
+                             Style="{StaticResource OtpBox}"
+                             MaxLength="6"/>
+
+                    <TextBlock x:Name="Msg"
+                               Foreground="DarkRed"
+                               FontWeight="SemiBold"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,10"/>
+
+                    <Button Content="Verify"
+                            Style="{StaticResource GreenButton}"
+                            Click="Verify_Click"/>
+
+                    <Button x:Name="ResendButton"
+                            Content="Resend OTP"
+                            Style="{StaticResource WhiteButton}"
+                            Margin="0,12,0,0"
+                            Click="Resend_Click"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

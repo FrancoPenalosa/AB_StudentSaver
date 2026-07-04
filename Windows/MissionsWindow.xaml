@@ -1,0 +1,158 @@
+<Window x:Class="StudentSaver.Windows.MissionsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Missions"
+        Height="780"
+        Width="1360"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <DropShadowEffect x:Key="SoftShadow" BlurRadius="16" ShadowDepth="5" Opacity="0.22"/>
+
+        <Style x:Key="NavButton" TargetType="Button">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Margin" Value="0,6"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#4F8E5C"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="13" Padding="16,0">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="FilterButton" TargetType="Button">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Width" Value="120"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#4F8E5C"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="13">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="#F7FBEA">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Margin="24,18,12,22" Background="#5F9D68" CornerRadius="18" Padding="20" Effect="{StaticResource SoftShadow}">
+            <StackPanel>
+                <Image Source="/Assets/image-removebg-preview (1).png" Height="185" Stretch="Uniform" Margin="0,4,0,28"/>
+
+                <Button Content="Transactions" Style="{StaticResource NavButton}" Click="Transactions_Click"/>
+                <Button Content="Analytics" Style="{StaticResource NavButton}" Click="Analytics_Click"/>
+                <Button Content="Mission" Style="{StaticResource NavButton}" Background="#B9E35A" Foreground="#315E3E" FontWeight="Bold"/>
+                <Button Content="Streaks" Style="{StaticResource NavButton}" Click="Streaks_Click"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Column="1" Margin="10,18,28,22">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="0,0,0,18">
+                <StackPanel>
+                    <TextBlock Text="Missions" FontSize="34" FontWeight="Bold" Foreground="#3D6849"/>
+                    <TextBlock Text="Complete missions to earn water droplets for your clover." FontSize="15" Foreground="#5F9D68" Margin="2,4,0,0"/>
+                </StackPanel>
+
+                <Border HorizontalAlignment="Right" Width="210" Height="76" Background="#5F9D68" CornerRadius="18" Padding="14" Effect="{StaticResource SoftShadow}">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="Total Droplets" FontSize="14" FontWeight="Bold" Foreground="White" Margin="0,0,12,0"/>
+                        <Border Width="42" Height="42" CornerRadius="21" Background="#F7FBEA" Margin="0,0,8,0">
+                            <TextBlock Text="💧" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock x:Name="TotalDropletsText" Text="0" FontSize="28" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Grid.Row="1" Background="#EAF5D6" CornerRadius="18" Padding="16" Margin="0,0,0,18" Effect="{StaticResource SoftShadow}">
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="ActiveFilterButton" Content="Active" Style="{StaticResource FilterButton}" Background="#B9E35A" Foreground="#315E3E" Click="ActiveFilter_Click"/>
+                    <Button x:Name="CompletedFilterButton" Content="Completed" Style="{StaticResource FilterButton}" Click="CompletedFilter_Click"/>
+                    <Button x:Name="AllFilterButton" Content="All" Style="{StaticResource FilterButton}" Click="AllFilter_Click"/>
+                    <TextBlock x:Name="MissionStatusText" Text="Showing active missions" FontSize="14" Foreground="#5F9D68" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="MissionsList">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Width="320" MinHeight="190" Background="White" CornerRadius="18" Padding="18" Margin="0,0,18,18" Effect="{StaticResource SoftShadow}">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <StackPanel Grid.Row="0">
+                                        <TextBlock Text="{Binding Title}" TextWrapping="Wrap" FontSize="20" FontWeight="Bold" Foreground="#3D6849"/>
+                                        <TextBlock Text="{Binding StatusText}" FontSize="13" FontWeight="SemiBold" Foreground="#5F9D68" Margin="0,4,0,0"/>
+                                    </StackPanel>
+
+                                    <TextBlock Grid.Row="1" Text="{Binding Description}" TextWrapping="Wrap" FontSize="14" Foreground="#58695C" Margin="0,14,0,16"/>
+
+                                    <Grid Grid.Row="2">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Border Width="38" Height="38" CornerRadius="19" Background="#EAF5D6">
+                                                <TextBlock Text="💧" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <TextBlock Text="{Binding DropletsReward}" FontSize="22" FontWeight="Bold" Foreground="#5F9D68" Margin="8,3,0,0"/>
+                                        </StackPanel>
+
+                                        <Button Content="{Binding ButtonText}"
+                                                Tag="{Binding MissionID}"
+                                                IsEnabled="{Binding CanComplete}"
+                                                Click="CompleteMission_Click"
+                                                Width="118"
+                                                Height="38"
+                                                HorizontalAlignment="Right"
+                                                Background="#5F9D68"
+                                                Foreground="White"
+                                                FontWeight="Bold"
+                                                BorderThickness="0"
+                                                Cursor="Hand"/>
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,209 @@
+﻿<Window x:Class="StudentSaver.Windows.StartingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="StudentSaver"
+        Height="780"
+        Width="1360"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        KeyDown="Window_KeyDown">
+
+    <Window.Resources>
+        <DropShadowEffect x:Key="SoftShadow"
+                          BlurRadius="22"
+                          ShadowDepth="8"
+                          Opacity="0.25"/>
+
+        <Style x:Key="MainButton" TargetType="Button">
+            <Setter Property="Height" Value="56"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#5F9D68"/>
+            <Setter Property="Effect" Value="{StaticResource SoftShadow}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="14"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource MainButton}">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#5F9D68"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Image Source="/Assets/Background.png"
+               Stretch="Fill"
+               Opacity="0.95"/>
+
+        <Border Background="#F7FBEA"
+                Opacity="0.88"/>
+
+        <!-- EXIT BUTTON -->
+            <Button x:Name="ExitButton"
+                Content="X"
+                Width="40"
+                Height="40"
+                FontSize="18"
+                FontWeight="Bold"
+                Background="Transparent"
+                BorderThickness="0"
+                Foreground="#4F8E5C"
+                Cursor="Hand"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Margin="0,15,15,0"
+                Click="Exit_Click">
+
+            <Button.Style>
+                <Style TargetType="Button">
+                    <Setter Property="Foreground" Value="#4F8E5C"/>
+                    <Setter Property="Background" Value="Transparent"/>
+
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#E74C3C"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Button.Style>
+        </Button>
+
+        <Grid Margin="70">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.05*"/>
+                <ColumnDefinition Width="0.95*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- LEFT WELCOME DESIGN -->
+            <StackPanel VerticalAlignment="Center" Margin="20,0,50,0">
+                <TextBlock Text="Save smarter,"
+                           FontSize="54"
+                           FontWeight="Black"
+                           Foreground="#3F704B"/>
+
+                <TextBlock Text="spend wiser."
+                           FontSize="54"
+                           FontWeight="Black"
+                           Foreground="#5F9D68"
+                           Margin="0,-8,0,20"/>
+
+                <TextBlock Text="StudentSaver helps students track allowance, expenses, savings, missions, and streaks in one simple dashboard."
+                           FontSize="19"
+                           Foreground="#58745D"
+                           TextWrapping="Wrap"
+                           LineHeight="30"
+                           Width="460"/>
+
+                <StackPanel Orientation="Horizontal" Margin="0,35,0,0">
+                    <Border Background="#F6FCEB"
+                            CornerRadius="18"
+                            Padding="18"
+                            Width="135"
+                            Effect="{StaticResource SoftShadow}">
+                        <StackPanel>
+                            <TextBlock Text="💰"
+                                       FontSize="30"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="Savings"
+                                       FontSize="15"
+                                       FontWeight="Bold"
+                                       Foreground="#4F8E5C"
+                                       HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#F6FCEB"
+                            CornerRadius="18"
+                            Padding="18"
+                            Width="135"
+                            Margin="15,0,0,0"
+                            Effect="{StaticResource SoftShadow}">
+                        <StackPanel>
+                            <TextBlock Text="🎯"
+                                       FontSize="30"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="Missions"
+                                       FontSize="15"
+                                       FontWeight="Bold"
+                                       Foreground="#4F8E5C"
+                                       HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#F6FCEB"
+                            CornerRadius="18"
+                            Padding="18"
+                            Width="135"
+                            Margin="15,0,0,0"
+                            Effect="{StaticResource SoftShadow}">
+                        <StackPanel>
+                            <TextBlock Text="🍀"
+                                       FontSize="30"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="Streaks"
+                                       FontSize="15"
+                                       FontWeight="Bold"
+                                       Foreground="#4F8E5C"
+                                       HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- RIGHT LOGIN CARD -->
+            <Border Grid.Column="1"
+                    Width="420"
+                    Background="#F6FCEB"
+                    CornerRadius="28"
+                    Padding="34"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    Effect="{StaticResource SoftShadow}">
+
+                <StackPanel>
+                    <Image Source="/Assets/Logo.png"
+                           Height="190"
+                           Stretch="Uniform"
+                           Margin="0,0,0,8"/>
+
+                    <TextBlock Text="StudentSaver"
+                               FontSize="42"
+                               FontWeight="Black"
+                               Foreground="#4F8C5A"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock Text="Your student money buddy"
+                               FontSize="16"
+                               Foreground="#6D8B70"
+                               HorizontalAlignment="Center"
+                               Margin="0,4,0,28"/>
+
+                    <Button Content="Sign Up"
+                            Style="{StaticResource MainButton}"
+                            Click="SignUp_Click"/>
+
+                    <Button Content="Login"
+                            Style="{StaticResource SecondaryButton}"
+                            Margin="0,16,0,0"
+                            Click="Login_Click"/>
+
+                    
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

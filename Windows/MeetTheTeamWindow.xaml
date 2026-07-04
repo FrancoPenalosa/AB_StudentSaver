@@ -1,0 +1,241 @@
+<Window x:Class="StudentSaver.Windows.MeetTheTeamWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Meet the Team"
+        Height="720"
+        Width="1200"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F7FBEA">
+
+    <Window.Resources>
+        <DropShadowEffect x:Key="SoftShadow" BlurRadius="18" ShadowDepth="7" Opacity="0.22"/>
+
+        <Style x:Key="MemberCard" TargetType="Border">
+            <Setter Property="Background" Value="#F6FCEB"/>
+            <Setter Property="CornerRadius" Value="24"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Effect" Value="{StaticResource SoftShadow}"/>
+        </Style>
+
+        <Style x:Key="RolePill" TargetType="Border">
+            <Setter Property="Background" Value="#DDF2A4"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="Margin" Value="0,12,0,0"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#FFFEFA" Offset="0"/>
+                <GradientStop Color="#F7FBEA" Offset="0.55"/>
+                <GradientStop Color="#DFF47E" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Border Margin="46,28,10,28"
+                Background="#FFFDF5"
+                CornerRadius="34"
+                Padding="34"
+                Effect="{StaticResource SoftShadow}">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="150"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="90"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Meet the Team"
+                           FontSize="64"
+                           FontWeight="Black"
+                           Foreground="#245A2D"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+
+                <UniformGrid Grid.Row="1" Columns="5">
+                    <!-- James -->
+                    <Border Style="{StaticResource MemberCard}" Margin="10,10,10,0">
+                        <StackPanel>
+                            <Grid Width="135" Height="135" HorizontalAlignment="Center">
+                                <!-- Outer green ring -->
+                                <Border CornerRadius="68"
+            BorderBrush="#90C66F"
+            BorderThickness="5"
+            Background="#DDEFD0"/>
+
+                                <!-- Actual image -->
+                                <Ellipse Margin="6">
+                                    <Ellipse.Fill>
+                                        <ImageBrush ImageSource="/Assets/james.png"
+                        Stretch="UniformToFill"/>
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                            </Grid>
+                            <TextBlock Text="James&#x0a;De Guzman"
+                                       FontSize="25"
+                                       FontWeight="Black"
+                                       Foreground="#245A2D"
+                                       TextAlignment="Center"
+                                       Margin="0,18,0,0"/>
+
+                            <Border Style="{StaticResource RolePill}">
+                                <TextBlock Text="Main User Coder"
+                                           FontSize="15"
+                                           FontWeight="Bold"
+                                           Foreground="#245A2D"
+                                           TextAlignment="Center"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Franco -->
+                    <Border Style="{StaticResource MemberCard}" Margin="10,10,10,0">
+                        <StackPanel>
+                            <Grid HorizontalAlignment="Center">
+                                <Ellipse Width="135"
+             Height="135"
+             Stroke="#90C66F"
+             StrokeThickness="5">
+                                    <Ellipse.Fill>
+                                        <ImageBrush ImageSource="/Assets/Franco.png"
+                        Stretch="UniformToFill"/>
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                            </Grid>
+
+                            <TextBlock Text="Franco&#x0a;Penalosa"
+                                       FontSize="25"
+                                       FontWeight="Black"
+                                       Foreground="#245A2D"
+                                       TextAlignment="Center"
+                                       Margin="0,18,0,0"/>
+
+                            <Border Style="{StaticResource RolePill}">
+                                <TextBlock Text="Main Admin Coder"
+                                           FontSize="15"
+                                           FontWeight="Bold"
+                                           Foreground="#245A2D"
+                                           TextAlignment="Center"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Marian -->
+                    <Border Style="{StaticResource MemberCard}" Margin="10,10,10,0">
+                        <StackPanel>
+                            <Grid HorizontalAlignment="Center">
+                                <Ellipse Width="135"
+             Height="135"
+             Stroke="#90C66F"
+             StrokeThickness="5">
+                                    <Ellipse.Fill>
+                                        <ImageBrush ImageSource="/Assets/marian.png"
+                        Stretch="UniformToFill"/>
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                            </Grid>
+
+                            <TextBlock Text="Marian&#x0a;Gabriel"
+                                       FontSize="25"
+                                       FontWeight="Black"
+                                       Foreground="#245A2D"
+                                       TextAlignment="Center"
+                                       Margin="0,30,0,0" Height="67"/>
+
+                            <Border Style="{StaticResource RolePill}">
+                                <TextBlock Text="Flowchart"
+                                           FontSize="15"
+                                           FontWeight="Bold"
+                                           Foreground="#245A2D"
+                                           TextAlignment="Center"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Danielle -->
+                    <Border Style="{StaticResource MemberCard}" Margin="10,10,-5,0">
+                        <StackPanel>
+                            <Grid HorizontalAlignment="Center">
+                                <Ellipse Width="135"
+             Height="135"
+             Stroke="#90C66F"
+             StrokeThickness="5">
+                                    <Ellipse.Fill>
+                                        <ImageBrush ImageSource="C:\Users\Franco\Downloads\StudentSaver9_streaks_fixed (3)\StudentSaver9_streaks_fixed\StudentSaver\Assets\jaeda.jpeg"
+                        Stretch="UniformToFill"/>
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                            </Grid>
+
+                            <TextBlock Text="Danielle Jaeda&#x0a;Samson"
+                                       FontSize="24"
+                                       FontWeight="Black"
+                                       Foreground="#245A2D"
+                                       TextAlignment="Center"
+                                       Margin="0,18,0,0"/>
+
+                            <Border Style="{StaticResource RolePill}">
+                                <TextBlock Text="Main Designer&#x0a;and Paper Lead"
+                                           FontSize="14"
+                                           FontWeight="Bold"
+                                           Foreground="#245A2D"
+                                           TextAlignment="Center"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Mhica -->
+                    <Border Style="{StaticResource MemberCard}" Margin="27,10,-18,0" RenderTransformOrigin="0.743,0.513">
+                        <StackPanel>
+                            <Grid HorizontalAlignment="Center">
+                                <Ellipse Width="135"
+             Height="135"
+             Stroke="#90C66F"
+             StrokeThickness="5">
+                                    <Ellipse.Fill>
+                                        <ImageBrush ImageSource="C:\Users\Franco\Downloads\StudentSaver9_streaks_fixed (3)\StudentSaver9_streaks_fixed\StudentSaver\Assets\mhica.jpeg"
+                        Stretch="UniformToFill"/>
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                            </Grid>
+
+                            <TextBlock Text="Mhica&#x0a;Barretta"
+                                       FontSize="25"
+                                       FontWeight="Black"
+                                       Foreground="#245A2D"
+                                       TextAlignment="Center"
+                                       Margin="0,18,0,0"/>
+
+                            <Border Style="{StaticResource RolePill}">
+                                <TextBlock Text="Usability Testing"
+                                           FontSize="15"
+                                           FontWeight="Bold"
+                                           Foreground="#245A2D"
+                                           TextAlignment="Center"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <StackPanel Grid.Row="2"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                    <TextBlock Text="StudentSaver"
+                               FontSize="40"
+                               FontWeight="Black"
+                               Foreground="#4F8E5C"
+                               TextAlignment="Center"/>
+                    <TextBlock Text="Development Team"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="#245A2D"
+                               TextAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

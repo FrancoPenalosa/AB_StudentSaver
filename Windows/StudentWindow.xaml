@@ -1,0 +1,595 @@
+﻿<Window x:Class="StudentSaver.Windows.StudentWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Student Records"
+        Height="850"
+        Width="1600"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        WindowStyle="None">
+
+    <Window.Resources>
+
+        <Style x:Key="SidebarButton" TargetType="Button">
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Margin" Value="10,7"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#2E713D"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="BtnBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="12">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="BtnBorder" Property="Background" Value="#E8F7D7"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="BtnBorder" Property="Background" Value="#CDEFB3"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="FilterButton" TargetType="Button">
+            <Setter Property="Width" Value="120"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#3D824C"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="PanelLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#6F8F6A"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <Style x:Key="PanelValue" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#2E713D"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+        </Style>
+
+        <Style x:Key="PanelButton" TargetType="Button">
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Margin" Value="0,6"/>
+            <Setter Property="Background" Value="#3F8B50"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+
+        <Style x:Key="PopupTextBox" TargetType="TextBox">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Margin" Value="0,4,0,12"/>
+            <Setter Property="BorderBrush" Value="#BBD8B0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="PopupPasswordBox" TargetType="PasswordBox">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Margin" Value="0,4,0,12"/>
+            <Setter Property="BorderBrush" Value="#BBD8B0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="PopupPrimaryButton" TargetType="Button">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Width" Value="120"/>
+            <Setter Property="Background" Value="#3F8B50"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="PopupCancelButton" TargetType="Button">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Width" Value="120"/>
+            <Setter Property="Background" Value="#E7E7E7"/>
+            <Setter Property="Foreground" Value="#2E713D"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+        <Image Source="/Assets/Background.png" Stretch="Fill"/>
+
+        <Grid Margin="35,22">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="330"/>
+                <ColumnDefinition Width="25"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- SIDEBAR -->
+            <Border Grid.Column="0"
+                    Background="#67A26E"
+                    CornerRadius="18"
+                    Padding="18">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="18" ShadowDepth="5" Opacity="0.25"/>
+                </Border.Effect>
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Image Source="/Assets/image-removebg-preview (1).png"
+                           Height="245"
+                           Stretch="Uniform"
+                           Margin="0,8,0,20"/>
+
+                    <StackPanel Grid.Row="1">
+                        <Button Content="🏠 Dashboard"
+                                Style="{StaticResource SidebarButton}"
+                                Click="Dashboard_Click"/>
+
+                        <Button Content="👥 Students"
+                                Style="{StaticResource SidebarButton}"
+                                Background="#D9F58C"
+                                Click="Students_Click"/>
+
+                        <Button Content="💳 Transactions"
+                                Style="{StaticResource SidebarButton}"
+                                Click="Transactions_Click"/>
+
+                        <Button Content="♣ Missions &amp; Streaks"
+                                Style="{StaticResource SidebarButton}"
+                                Click="Missions_Click"/>
+                    </StackPanel>
+
+                    <Button Grid.Row="2"
+                            Content="⏻ Sign Out"
+                            Style="{StaticResource SidebarButton}"
+                            Background="#FFD6D6"
+                            Foreground="#B22222"
+                            Click="SignOut_Click"/>
+                </Grid>
+            </Border>
+
+            <!-- MAIN -->
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="118"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- HEADER -->
+                <Grid Grid.Row="0">
+                    <StackPanel>
+                        <TextBlock Text="Welcome back, admin!"
+                                   FontSize="43"
+                                   FontWeight="Bold"
+                                   Foreground="#2E713D"/>
+
+                        <TextBlock Text="Student records overview."
+                                   FontSize="26"
+                                   Foreground="#2E713D"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                Margin="0,12,5,0">
+                        <Button Content="🔔"
+                                Width="58"
+                                Height="58"
+                                FontSize="26"
+                                Background="#F8FCEB"
+                                BorderThickness="0"/>
+
+                        <Button Content="👤"
+                                Width="58"
+                                Height="58"
+                                FontSize="26"
+                                Background="#F8FCEB"
+                                BorderThickness="0"
+                                Margin="12,0,0,0"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- CONTENT -->
+                <Border Grid.Row="1"
+                        Background="#5F9D68"
+                        CornerRadius="18"
+                        Padding="22">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="12" ShadowDepth="3" Opacity="0.18"/>
+                    </Border.Effect>
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="70"/>
+                            <RowDefinition Height="62"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="58"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- TITLE + SEARCH -->
+                        <Grid Grid.Row="0">
+                            <TextBlock Text="Student Records"
+                                       FontSize="30"
+                                       FontWeight="Bold"
+                                       Foreground="White"
+                                       VerticalAlignment="Center"/>
+
+                            <Border Width="440"
+                                    Height="45"
+                                    HorizontalAlignment="Right"
+                                    Background="#F8FCEB"
+                                    CornerRadius="12">
+                                <Grid>
+                                    <TextBlock Text="🔍"
+                                               FontSize="22"
+                                               VerticalAlignment="Center"
+                                               Margin="14,0,0,0"/>
+                                    <TextBox x:Name="SearchBox"
+         TextChanged="SearchBox_TextChanged"
+         Text="Search Student..."
+         FontSize="18"
+         Foreground="#4B8754"
+         BorderThickness="0"
+         Background="Transparent"
+         VerticalContentAlignment="Center"
+         Margin="50,0,15,0"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+
+                        <!-- FILTERS -->
+                        <StackPanel Grid.Row="1"
+                                    Orientation="Horizontal"
+                                    VerticalAlignment="Center">
+                            <Button Content="All" Style="{StaticResource FilterButton}" Click="AllFilter_Click"/>
+                            <Button Content="Active" Style="{StaticResource FilterButton}" Click="ActiveFilter_Click"/>
+                            <Button Content="Inactive" Style="{StaticResource FilterButton}" Click="InactiveFilter_Click"/>
+                            <Button Content="Weekly" Style="{StaticResource FilterButton}" Click="WeeklyFilter_Click"/>
+                            <Button Content="Monthly" Style="{StaticResource FilterButton}" Click="MonthlyFilter_Click"/>
+                        </StackPanel>
+
+                        <!-- TABLE -->
+                        <DataGrid Grid.Row="2"
+                                  x:Name="StudentGrid"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  HeadersVisibility="Column"
+                                  RowHeight="65"
+                                  FontSize="18"
+                                  Background="White"
+                                  BorderThickness="0"
+                                  GridLinesVisibility="Horizontal"
+                                  HorizontalGridLinesBrush="#DDEAD8"
+                                  Margin="0,8,0,8">
+
+                            <DataGrid.ColumnHeaderStyle>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="Background" Value="#E9FFD0"/>
+                                    <Setter Property="Foreground" Value="#2E713D"/>
+                                    <Setter Property="FontSize" Value="18"/>
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                    <Setter Property="Height" Value="50"/>
+                                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                </Style>
+                            </DataGrid.ColumnHeaderStyle>
+
+                            <DataGrid.RowStyle>
+                                <Style TargetType="DataGridRow">
+                                    <Setter Property="Background" Value="White"/>
+                                    <Setter Property="Foreground" Value="#2E713D"/>
+                                    <Setter Property="FontSize" Value="18"/>
+                                </Style>
+                            </DataGrid.RowStyle>
+
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Initials" Binding="{Binding Initials}" Width="110"/>
+                                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="280"/>
+                                <DataGridTextColumn Header="Allowance" Binding="{Binding Allowance}" Width="180"/>
+                                <DataGridTextColumn Header="Interval" Binding="{Binding Interval}" Width="160"/>
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="150"/>
+
+                                <DataGridTemplateColumn Header="Action" Width="95">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Width="40"
+                                                    Height="36"
+                                                    FontSize="22"
+                                                    Background="Transparent"
+                                                    BorderThickness="0"
+                                                    Cursor="Hand"
+                                                    Click="MoreOptions_Click">
+                                                <TextBlock Text="⋮"
+                                                           FontSize="24"
+                                                           Foreground="#2E713D"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"/>
+
+                                                <Button.ContextMenu>
+                                                    <ContextMenu>
+                                                        <MenuItem Header="👤 View User"
+                                                                  Click="MenuViewUser_Click"/>
+                                                        <MenuItem Header="✏ Edit User"
+                                                                  Click="MenuEditUser_Click"/>
+                                                        <Separator/>
+                                                        <MenuItem Header="🔑 Reset Password"
+                                                                  Click="MenuResetPassword_Click"/>
+                                                        <Separator/>
+                                                        <MenuItem Header="🚫 Deactivate User"
+                                                                  Foreground="Red"
+                                                                  Click="MenuDeactivateUser_Click"/>
+                                                    </ContextMenu>
+                                                </Button.ContextMenu>
+                                            </Button>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <!-- FOOTER -->
+                        <Grid Grid.Row="3">
+                            <TextBlock Text="Showing students"
+                                       Foreground="White"
+                                       FontSize="20"
+                                       VerticalAlignment="Center"/>
+
+                            <StackPanel Orientation="Horizontal"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center">
+                                <Button Content="1" Width="45" Height="38"/>
+                                <Button Content="2" Width="45" Height="38" Margin="6,0"/>
+                                <Button Content="3" Width="45" Height="38"/>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- VIEW USER SLIDE PANEL -->
+                <Border x:Name="ViewUserPanel"
+                        Width="360"
+                        Height="620"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Margin="0,95,55,0"
+                        Background="White"
+                        CornerRadius="14"
+                        Visibility="Collapsed">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="18"
+                                          ShadowDepth="5"
+                                          Opacity="0.30"/>
+                    </Border.Effect>
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="58"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- PANEL HEADER -->
+                        <Border Grid.Row="0"
+                                Background="#E9FFD0"
+                                CornerRadius="14,14,0,0">
+                            <Grid>
+                                <Button Content="←"
+                                        Width="50"
+                                        Height="45"
+                                        FontSize="28"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        Foreground="#2E713D"
+                                        HorizontalAlignment="Left"
+                                        Click="CloseUserPanel_Click"/>
+
+                                <TextBlock Text="View User"
+                                           FontSize="22"
+                                           FontWeight="SemiBold"
+                                           Foreground="#2E713D"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+
+                                <TextBlock Text="👤"
+                                           FontSize="26"
+                                           HorizontalAlignment="Right"
+                                           VerticalAlignment="Center"
+                                           Margin="0,0,18,0"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- PROFILE -->
+                        <StackPanel Grid.Row="1"
+                                    HorizontalAlignment="Center"
+                                    Margin="0,22,0,10">
+                            <Border Width="70"
+                                    Height="70"
+                                    Background="#67A26E"
+                                    CornerRadius="35">
+                                <TextBlock x:Name="PanelInitialsText"
+                                           Text="JD"
+                                           FontSize="25"
+                                           Foreground="White"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Border>
+
+                            <TextBlock x:Name="PanelNameText"
+                                       Text="James De Guzman"
+                                       FontSize="20"
+                                       FontWeight="SemiBold"
+                                       Foreground="#2E713D"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,12,0,0"/>
+
+                            <TextBlock x:Name="PanelOccupationText"
+                                       Text="Student"
+                                       FontSize="15"
+                                       Foreground="#6F8F6A"
+                                       HorizontalAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- DETAILS -->
+                        <ScrollViewer Grid.Row="2"
+                                      Margin="25,5,25,20"
+                                      VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+
+                                <TextBlock Text="Personal Information"
+                                           FontSize="18"
+                                           FontWeight="Bold"
+                                           Foreground="#2E713D"
+                                           Margin="0,8,0,10"/>
+
+                                <TextBlock Text="Email" Style="{StaticResource PanelLabel}"/>
+                                <TextBlock x:Name="PanelEmailText" Text="-" Style="{StaticResource PanelValue}"/>
+
+                                <TextBlock Text="Role" Style="{StaticResource PanelLabel}"/>
+                                <TextBlock x:Name="PanelRoleText" Text="-" Style="{StaticResource PanelValue}"/>
+
+                                <TextBlock Text="Status" Style="{StaticResource PanelLabel}"/>
+                                <TextBlock x:Name="PanelStatusText" Text="-" Style="{StaticResource PanelValue}"/>
+
+                                <Separator Margin="0,5,0,12"/>
+
+                                <TextBlock Text="Financial Summary"
+                                           FontSize="18"
+                                           FontWeight="Bold"
+                                           Foreground="#2E713D"
+                                           Margin="0,0,0,10"/>
+
+                                <TextBlock Text="Allowance" Style="{StaticResource PanelLabel}"/>
+                                <TextBlock x:Name="PanelAllowanceText" Text="₱ 0.00" Style="{StaticResource PanelValue}"/>
+
+                                <TextBlock Text="Frequency" Style="{StaticResource PanelLabel}"/>
+                                <TextBlock x:Name="PanelFrequencyText" Text="-" Style="{StaticResource PanelValue}"/>
+
+                                <TextBlock Text="Savings" Style="{StaticResource PanelLabel}"/>
+                                <TextBlock x:Name="PanelSavingsText" Text="₱ 0.00" Style="{StaticResource PanelValue}"/>
+
+                                <TextBlock Text="Total Expenses" Style="{StaticResource PanelLabel}"/>
+                                <TextBlock x:Name="PanelExpenseText" Text="₱ 0.00" Style="{StaticResource PanelValue}"/>
+
+                                <TextBlock Text="Remaining" Style="{StaticResource PanelLabel}"/>
+                                <TextBlock x:Name="PanelRemainingText" Text="₱ 0.00" Style="{StaticResource PanelValue}"/>
+
+                                <Separator Margin="0,5,0,12"/>
+
+                                <TextBlock Text="Clover Progress"
+                                           FontSize="18"
+                                           FontWeight="Bold"
+                                           Foreground="#2E713D"
+                                           Margin="0,0,0,10"/>
+
+                                <TextBlock Text="Current Level" Style="{StaticResource PanelLabel}"/>
+                                <TextBlock x:Name="PanelCloverLevelText" Text="Seed" Style="{StaticResource PanelValue}"/>
+
+                                <TextBlock Text="Droplets" Style="{StaticResource PanelLabel}"/>
+                                <TextBlock x:Name="PanelDropletsText" Text="0 droplets" Style="{StaticResource PanelValue}"/>
+
+                                <Separator Margin="0,5,0,12"/>
+
+                                <TextBlock Text="Completed Missions"
+                                           FontSize="18"
+                                           FontWeight="Bold"
+                                           Foreground="#2E713D"
+                                           Margin="0,0,0,10"/>
+
+                                <ItemsControl x:Name="PanelMissionsList"
+                                              Margin="0,0,0,12"/>
+
+
+                                <Button x:Name="PanelActivateButton"
+                                        Content="Deactivate User"
+                                        Style="{StaticResource PanelButton}"
+                                        Background="#D65C5C"/>
+
+
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+
+        <!-- EDIT USER POPUP -->
+        <Grid x:Name="EditUserPopup"
+              Background="#80000000"
+              Visibility="Collapsed">
+            <Border Width="430" Background="White" CornerRadius="18" Padding="24" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="20" ShadowDepth="5" Opacity="0.35"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="Edit User" FontSize="26" FontWeight="Bold" Foreground="#2E713D" Margin="0,0,0,14"/>
+                    <TextBlock Text="Full Name" Style="{StaticResource PanelLabel}"/>
+                    <TextBox x:Name="EditFullNameTextBox" Style="{StaticResource PopupTextBox}"/>
+                    <TextBlock Text="Email" Style="{StaticResource PanelLabel}"/>
+                    <TextBox x:Name="EditEmailTextBox" Style="{StaticResource PopupTextBox}"/>
+                    <TextBlock Text="Occupation" Style="{StaticResource PanelLabel}"/>
+                    <ComboBox x:Name="EditOccupationComboBox" Height="40" FontSize="16" Margin="0,4,0,18">
+                        <ComboBoxItem Content="Student"/>
+                        <ComboBoxItem Content="Student Assistant"/>
+                        <ComboBoxItem Content="Working Student"/>
+                    </ComboBox>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+
+
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- RESET PASSWORD POPUP -->
+        <Grid x:Name="ResetPasswordPopup"
+              Background="#80000000"
+              Visibility="Collapsed">
+            <Border Width="430" Background="White" CornerRadius="18" Padding="24" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="20" ShadowDepth="5" Opacity="0.35"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="Reset Password" FontSize="26" FontWeight="Bold" Foreground="#2E713D" Margin="0,0,0,8"/>
+                    <TextBlock x:Name="ResetPasswordUserText" Text="Selected user" FontSize="16" Foreground="#6F8F6A" Margin="0,0,0,14"/>
+                    <TextBlock Text="New Password" Style="{StaticResource PanelLabel}"/>
+                    <PasswordBox x:Name="NewPasswordBox" Style="{StaticResource PopupPasswordBox}"/>
+                    <TextBlock Text="Confirm Password" Style="{StaticResource PanelLabel}"/>
+                    <PasswordBox x:Name="ConfirmPasswordBox" Style="{StaticResource PopupPasswordBox}"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+
+
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

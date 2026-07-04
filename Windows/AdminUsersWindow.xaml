@@ -1,0 +1,266 @@
+﻿<Window x:Class="StudentSaver.Windows.AdminUsersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Admin Users"
+        Height="850"
+        Width="1350"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F7FBEA">
+
+    <Window.Resources>
+        <DropShadowEffect x:Key="SoftShadow" BlurRadius="18" ShadowDepth="7" Opacity="0.23"/>
+
+        <Style x:Key="SideButton" TargetType="Button">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Margin" Value="15,6"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#4F8E5C"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="GreenButton" TargetType="Button">
+            <Setter Property="Background" Value="#B7F27B"/>
+            <Setter Property="Foreground" Value="#356A43"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#D8EACF"/>
+            <Setter Property="RowHeight" Value="52"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Foreground" Value="#3F704B"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="AutoGenerateColumns" Value="True"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#FFFEFA" Offset="0"/>
+                <GradientStop Color="#F7FBEA" Offset="0.6"/>
+                <GradientStop Color="#DFF47E" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="290"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0"
+                Background="#5F9D68"
+                Margin="15,10,10,15"
+                CornerRadius="14"
+                Padding="16"
+                Effect="{StaticResource SoftShadow}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel>
+                    <Image Source="/Assets/image-removebg-preview (1).png"
+                           Height="190"
+                           Stretch="Uniform"
+                           Margin="0,10,0,15"/>
+
+                    <Button Content="Dashboard" Style="{StaticResource SideButton}" Click="Dashboard_Click"/>
+
+                    <Grid Margin="15,6" Height="40">
+                        <Border Background="#B7FF53" CornerRadius="10"/>
+                        <Border Background="White" CornerRadius="10" Margin="12,0,0,0"/>
+                        <Button Content="Users"
+                                Background="Transparent"
+                                Foreground="#4F8E5C"
+                                BorderThickness="0"
+                                FontWeight="SemiBold"
+                                Click="Users_Click"/>
+                    </Grid>
+
+                    <Button Content="Transactions" Style="{StaticResource SideButton}" Click="Transactions_Click"/>
+                    <Button Content="Missions &amp; Streaks" Style="{StaticResource SideButton}" Click="Missions_Click"/>
+                </StackPanel>
+
+                <Button Grid.Row="1"
+                        Content="⏻ Sign Out"
+                        Background="#D9534F"
+                        Foreground="White"
+                        Height="45"
+                        Margin="20"
+                        BorderThickness="0"
+                        FontWeight="Bold"
+                        Click="Logout_Click"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1" Margin="0,10,20,15">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="75"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid>
+                <StackPanel>
+                    <TextBlock Text="Welcome back, admin!"
+                               FontSize="34"
+                               FontWeight="Black"
+                               Foreground="#3F704B"/>
+                    <TextBlock Text="Manage student accounts and user records."
+                               FontSize="17"
+                               Foreground="#5F9D68"/>
+                </StackPanel>
+
+                <Button Content="👤"
+                        Width="60"
+                        Height="60"
+                        Background="#5F9D68"
+                        Foreground="White"
+                        FontSize="28"
+                        BorderThickness="0"
+                        HorizontalAlignment="Right"/>
+            </Grid>
+
+            <Border Grid.Row="1"
+                    Background="#5F9D68"
+                    CornerRadius="14"
+                    Padding="18"
+                    Effect="{StaticResource SoftShadow}">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="62"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <DockPanel>
+                        <StackPanel>
+                            <TextBlock Text="User Records"
+                           FontSize="22"
+                           FontWeight="Black"
+                           Foreground="White"/>
+                            <TextBlock Text="Search, filter, add, and manage users"
+                           FontSize="13"
+                           Foreground="#EAF7DF"/>
+                        </StackPanel>
+
+                        <Button Content="Add User  +"
+                    Width="130"
+                    Height="38"
+                    Style="{StaticResource GreenButton}"
+                    DockPanel.Dock="Right"
+                    Click="AddUser_Click"/>
+                    </DockPanel>
+
+
+                    <Grid Grid.Row="1" Margin="0,14,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="360"/>
+                            <ColumnDefinition Width="135"/>
+                            <ColumnDefinition Width="135"/>
+                            <ColumnDefinition Width="110"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Background="#F7FBEA" CornerRadius="8" Height="38">
+                            <Grid>
+                                <TextBlock Text="🔍"
+                                           FontSize="18"
+                                           Margin="10,0,0,0"
+                                           VerticalAlignment="Center"/>
+                                <TextBox x:Name="SearchText"
+                     Height="38"
+                     FontSize="15"/>
+                            </Grid>
+                        </Border>
+
+                        <ComboBox Grid.Column="1" Margin="10,0,0,0" Height="38" SelectedIndex="0">
+                            <ComboBoxItem Content="Role"/>
+                            <ComboBoxItem Content="Admin"/>
+                            <ComboBoxItem Content="Student"/>
+                        </ComboBox>
+
+                        <ComboBox Grid.Column="2" Margin="10,0,0,0" Height="38" SelectedIndex="0">
+                            <ComboBoxItem Content="Status"/>
+                            <ComboBoxItem Content="Active"/>
+                            <ComboBoxItem Content="Inactive"/>
+                        </ComboBox>
+
+                        <Button Grid.Column="3"
+                                Content="Search"
+                                Margin="10,0,0,0"
+                                Height="38"
+                                Style="{StaticResource GreenButton}"
+                                Click="Search_Click"/>
+                    </Grid>
+                    <Border Grid.Row="2"
+        Background="#F7FBEA"
+        CornerRadius="12"
+        Padding="0"
+        ClipToBounds="True">
+
+                        <DataGrid x:Name="UsersGrid"
+          AutoGenerateColumns="True"
+          Background="#F7FBEA"/>
+                    </Border>
+                    
+
+                    <Border Grid.Row="2"
+                            Background="#F7FBEA"
+                            CornerRadius="12"
+                            Padding="0"
+                            ClipToBounds="True">
+                        
+                                  <Border x:Name="UserProfilePanel"
+                                          
+        Visibility="Collapsed"
+        Background="#F8FCEB"
+        CornerRadius="12"
+        Margin="0,15,0,0"
+        Padding="20">
+
+                            <StackPanel>
+                                <TextBlock Text="User Profile"
+                   FontSize="30"
+                   FontWeight="Bold"
+                   Foreground="#2E6B3E"
+                   HorizontalAlignment="Center"/>
+
+                                <TextBlock x:Name="ProfileNameText"
+                   Text="Full name:"
+                   FontSize="20"
+                   Margin="0,15,0,0"/>
+
+                                <TextBlock x:Name="ProfileEmailText"
+                   Text="Email:"
+                   FontSize="20"/>
+
+                                <TextBlock x:Name="ProfileRoleText"
+                   Text="Role:"
+                   FontSize="20"/>
+
+                                <Button Content="Close"
+                Width="100"
+                Height="35"
+                Margin="0,15,0,0"
+                Click="CloseProfile_Click"/>
+                            </StackPanel>
+                    </Border>
+                   
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

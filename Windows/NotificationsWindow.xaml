@@ -1,0 +1,139 @@
+<Window x:Class="StudentSaver.Windows.NotificationsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Notifications"
+        Height="620"
+        Width="850"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <DropShadowEffect x:Key="SoftShadow"
+                          BlurRadius="22"
+                          ShadowDepth="8"
+                          Opacity="0.25"/>
+
+        <Style x:Key="NotifCard" TargetType="Border">
+            <Setter Property="Background" Value="#F6FCEB"/>
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+            <Setter Property="Effect" Value="{StaticResource SoftShadow}"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#FFFEFA" Offset="0"/>
+                <GradientStop Color="#F7FBEA" Offset="0.6"/>
+                <GradientStop Color="#DDF47D" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Border Margin="35"
+                Background="#FFFDF5"
+                CornerRadius="30"
+                Padding="30"
+                Effect="{StaticResource SoftShadow}">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <StackPanel Orientation="Horizontal"
+                            Margin="0,0,0,22">
+                    <TextBlock Text="🔔"
+                               FontSize="40"
+                               Margin="0,0,12,0"/>
+
+                    <StackPanel>
+                        <TextBlock Text="Notifications"
+                                   FontSize="34"
+                                   FontWeight="Black"
+                                   Foreground="#4F8C5A"/>
+
+                        <TextBlock Text="Latest updates from StudentSaver"
+                                   FontSize="14"
+                                   Foreground="#6C8B68"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Notifications -->
+                <ScrollViewer Grid.Row="1"
+                              VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+
+                        <Border Style="{StaticResource NotifCard}">
+                            <DockPanel>
+                                <TextBlock Text="🌱"
+                                           FontSize="28"
+                                           Margin="0,0,14,0"/>
+                                <StackPanel>
+                                    <TextBlock Text="Welcome to StudentSaver!"
+                                               FontSize="18"
+                                               FontWeight="Bold"
+                                               Foreground="#315E3E"/>
+                                    <TextBlock Text="Your savings journey starts here."
+                                               Foreground="#6C8B68"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource NotifCard}">
+                            <DockPanel>
+                                <TextBlock Text="💰"
+                                           FontSize="28"
+                                           Margin="0,0,14,0"/>
+                                <StackPanel>
+                                    <TextBlock Text="Add your first allowance"
+                                               FontSize="18"
+                                               FontWeight="Bold"
+                                               Foreground="#315E3E"/>
+                                    <TextBlock Text="Track weekly or monthly budget easily."
+                                               Foreground="#6C8B68"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource NotifCard}">
+                            <DockPanel>
+                                <TextBlock Text="📝"
+                                           FontSize="28"
+                                           Margin="0,0,14,0"/>
+                                <StackPanel>
+                                    <TextBlock Text="Record today’s transactions"
+                                               FontSize="18"
+                                               FontWeight="Bold"
+                                               Foreground="#315E3E"/>
+                                    <TextBlock Text="Keep your savings accurate by logging expenses."
+                                               Foreground="#6C8B68"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource NotifCard}">
+                            <DockPanel>
+                                <TextBlock Text="🔥"
+                                           FontSize="28"
+                                           Margin="0,0,14,0"/>
+                                <StackPanel>
+                                    <TextBlock Text="Maintain your streak"
+                                               FontSize="18"
+                                               FontWeight="Bold"
+                                               Foreground="#315E3E"/>
+                                    <TextBlock Text="Log transactions daily to grow your clover."
+                                               Foreground="#6C8B68"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

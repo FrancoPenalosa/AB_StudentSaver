@@ -1,0 +1,467 @@
+﻿<Window x:Class="StudentSavers.Windows.AdminMissionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Missions &amp; Streaks"
+        Height="900"
+        Width="1600"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        WindowStyle="None">
+
+    <Window.Resources>
+        <Style x:Key="SidebarButton" TargetType="Button">
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Margin" Value="10,7"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#2E713D"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="BtnBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="12">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="BtnBorder" Property="Background" Value="#E8F7D7"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="BtnBorder" Property="Background" Value="#CDEFB3"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="TopIconButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="58"/>
+            <Setter Property="Height" Value="58"/>
+            <Setter Property="FontSize" Value="26"/>
+            <Setter Property="Background" Value="#F8FCEB"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="GreenPanelStyle" TargetType="Border">
+            <Setter Property="Background" Value="#5F9D68"/>
+            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="Padding" Value="22"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="12" ShadowDepth="3" Opacity="0.18"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="MinWidth" Value="95"/>
+            <Setter Property="Margin" Value="5,0"/>
+            <Setter Property="Background" Value="#3F8B50"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#2E713D"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,8,0,4"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Image Source="/Assets/Background.png" Stretch="Fill"/>
+
+        <!-- MAIN LAYOUT -->
+        <Grid Margin="35,22">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="330"/>
+                <ColumnDefinition Width="25"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- SIDEBAR -->
+            <Border Grid.Column="0"
+                    Background="#67A26E"
+                    CornerRadius="18"
+                    Padding="18">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="18" ShadowDepth="5" Opacity="0.25"/>
+                </Border.Effect>
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Image Source="/Assets/image-removebg-preview (1).png"
+                           Height="245"
+                           Stretch="Uniform"
+                           Margin="0,8,0,20"/>
+
+                    <StackPanel Grid.Row="1">
+                        <Button Content="🏠 Dashboard"
+                                Style="{StaticResource SidebarButton}"
+                                Click="Dashboard_Click"/>
+
+                        <Button Content="👥 Students"
+                                Style="{StaticResource SidebarButton}"
+                                Click="Students_Click"/>
+
+                        <Button Content="💳 Transactions"
+                                Style="{StaticResource SidebarButton}"
+                                Click="Transactions_Click"/>
+
+                        <Button Content="♣ Missions &amp; Streaks"
+                                Style="{StaticResource SidebarButton}"
+                                Background="#D9F58C"
+                                Click="Missions_Click"/>
+                    </StackPanel>
+
+                    <Button Grid.Row="2"
+                            Content="⏻ Sign Out"
+                            Style="{StaticResource SidebarButton}"
+                            Background="#FFD6D6"
+                            Foreground="#B22222"
+                            Click="SignOut_Click"/>
+                </Grid>
+            </Border>
+
+            <!-- MAIN -->
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="118"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- HEADER -->
+                <Grid Grid.Row="0">
+                    <StackPanel>
+                        <TextBlock Text="Welcome back, admin!"
+                                   FontSize="43"
+                                   FontWeight="Bold"
+                                   Foreground="#2E713D"/>
+
+                        <TextBlock Text="Manage missions and monitor clover streaks."
+                                   FontSize="26"
+                                   Foreground="#2E713D"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                Margin="0,12,5,0">
+                        <Button Content="🔔"
+                                Style="{StaticResource TopIconButtonStyle}"
+                                Click="Notification_Click"/>
+
+                        <Button Content="👤"
+                                Style="{StaticResource TopIconButtonStyle}"
+                                Margin="12,0,0,0"
+                                Click="Profile_Click"/>
+
+                        <Button Content="✕"
+                                Style="{StaticResource TopIconButtonStyle}"
+                                Margin="12,0,0,0"
+                                Click="Close_Click"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- CONTENT -->
+                <Grid Grid.Row="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="360"/>
+                        <RowDefinition Height="16"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- USER STREAKS -->
+                    <Border Grid.Row="0" Style="{StaticResource GreenPanelStyle}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="58"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <Grid Grid.Row="0">
+                                <TextBlock Text="User Streak Levels"
+                                           FontSize="28"
+                                           FontWeight="Bold"
+                                           Foreground="White"
+                                           VerticalAlignment="Center"/>
+
+                                <Border Width="410"
+                                        Height="42"
+                                        HorizontalAlignment="Right"
+                                        Background="#F8FCEB"
+                                        CornerRadius="12">
+                                    <Grid>
+                                        <TextBlock Text="🔍"
+                                                   FontSize="20"
+                                                   Margin="14,0,0,0"
+                                                   VerticalAlignment="Center"/>
+
+                                        <TextBox x:Name="SearchStudentBox"
+                                                 Text="Search student..."
+                                                 FontSize="17"
+                                                 Foreground="#4B8754"
+                                                 BorderThickness="0"
+                                                 Background="Transparent"
+                                                 VerticalContentAlignment="Center"
+                                                 Margin="48,0,15,0"
+                                                 TextChanged="SearchStudentBox_TextChanged"
+                                                 GotFocus="SearchStudentBox_GotFocus"
+                                                 LostFocus="SearchStudentBox_LostFocus"/>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+
+                            <DataGrid Grid.Row="1"
+                                      x:Name="StreakGrid"
+                                      AutoGenerateColumns="False"
+                                      CanUserAddRows="False"
+                                      HeadersVisibility="Column"
+                                      RowHeight="55"
+                                      FontSize="16"
+                                      Background="White"
+                                      BorderThickness="0"
+                                      GridLinesVisibility="Horizontal"
+                                      HorizontalGridLinesBrush="#DDEAD8"
+                                      Margin="0,8,0,0">
+
+                                <DataGrid.ColumnHeaderStyle>
+                                    <Style TargetType="DataGridColumnHeader">
+                                        <Setter Property="Background" Value="#E9FFD0"/>
+                                        <Setter Property="Foreground" Value="#2E713D"/>
+                                        <Setter Property="FontSize" Value="16"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                        <Setter Property="Height" Value="45"/>
+                                        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                    </Style>
+                                </DataGrid.ColumnHeaderStyle>
+
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Initials" Binding="{Binding Initials}" Width="100"/>
+                                    <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="280"/>
+                                    <DataGridTextColumn Header="Level" Binding="{Binding LevelDisplay}" Width="210"/>
+                                    <DataGridTextColumn Header="Droplets" Binding="{Binding Droplets}" Width="150"/>
+                                    <DataGridTextColumn Header="Progress" Binding="{Binding ProgressDisplay}" Width="190"/>
+                                    <DataGridTextColumn Header="Last Updated" Binding="{Binding UpdatedDisplay}" Width="220"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+
+                    <!-- MISSION MANAGER -->
+                    <Border Grid.Row="2" Style="{StaticResource GreenPanelStyle}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="58"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <Grid Grid.Row="0">
+                                <TextBlock Text="Mission Manager"
+                                           FontSize="28"
+                                           FontWeight="Bold"
+                                           Foreground="White"
+                                           VerticalAlignment="Center"/>
+
+                                <StackPanel Orientation="Horizontal"
+                                            HorizontalAlignment="Right">
+                                    <Button Content="+ Add Mission"
+                                            Width="160"
+                                            Style="{StaticResource ActionButton}"
+                                            Click="OpenAddMissionPopup_Click"/>
+
+                                    <Button Content="Refresh"
+                                            Width="110"
+                                            Style="{StaticResource ActionButton}"
+                                            Click="Refresh_Click"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <DataGrid Grid.Row="1"
+                                      x:Name="MissionGrid"
+                                      AutoGenerateColumns="False"
+                                      CanUserAddRows="False"
+                                      HeadersVisibility="Column"
+                                      RowHeight="55"
+                                      FontSize="16"
+                                      Background="White"
+                                      BorderThickness="0"
+                                      GridLinesVisibility="Horizontal"
+                                      HorizontalGridLinesBrush="#DDEAD8"
+                                      Margin="0,8,0,0">
+
+                                <DataGrid.ColumnHeaderStyle>
+                                    <Style TargetType="DataGridColumnHeader">
+                                        <Setter Property="Background" Value="#E9FFD0"/>
+                                        <Setter Property="Foreground" Value="#2E713D"/>
+                                        <Setter Property="FontSize" Value="16"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                        <Setter Property="Height" Value="45"/>
+                                        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                    </Style>
+                                </DataGrid.ColumnHeaderStyle>
+
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="260"/>
+                                    <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="360"/>
+                                    <DataGridTextColumn Header="Droplets" Binding="{Binding DropletsReward}" Width="130"/>
+                                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="140"/>
+
+                                    <DataGridTemplateColumn Header="Action" Width="180">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                    <Button Content="Toggle"
+                                                            Width="80"
+                                                            Height="34"
+                                                            Background="#3F8B50"
+                                                            Foreground="White"
+                                                            BorderThickness="0"
+                                                            Cursor="Hand"
+                                                            Margin="0,0,6,0"
+                                                            Click="ToggleMission_Click"/>
+
+                                                    <Button Content="Delete"
+                                                            Width="80"
+                                                            Height="34"
+                                                            Background="#D65C5C"
+                                                            Foreground="White"
+                                                            BorderThickness="0"
+                                                            Cursor="Hand"
+                                                            Click="DeleteMission_Click"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <!-- ADD MISSION POPUP - ROOT LEVEL SO IT WILL NOT BE CLIPPED -->
+        <Grid x:Name="PopupOverlay"
+              Visibility="Collapsed"
+              Background="#66000000"
+              Panel.ZIndex="999">
+
+            <Border Width="500"
+                    MinHeight="520"
+                    MaxHeight="650"
+                    Background="White"
+                    CornerRadius="20"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Padding="30">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="22"
+                                      ShadowDepth="6"
+                                      Opacity="0.35"/>
+                </Border.Effect>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+
+                        <Grid Margin="0,0,0,10">
+                            <TextBlock Text="Add Mission"
+                                       FontSize="30"
+                                       FontWeight="Bold"
+                                       Foreground="#2E713D"
+                                       VerticalAlignment="Center"/>
+
+                            <Button Content="✕"
+                                    Width="42"
+                                    Height="38"
+                                    HorizontalAlignment="Right"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    FontSize="20"
+                                    Cursor="Hand"
+                                    Foreground="#2E713D"
+                                    Click="ClosePopup_Click"/>
+                        </Grid>
+
+                        <TextBlock Text="Mission Title" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="MissionTitleBox"
+                                 Height="40"
+                                 FontSize="16"
+                                 Padding="8,0"/>
+
+                        <TextBlock Text="Description" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="MissionDescriptionBox"
+                                 Height="95"
+                                 FontSize="16"
+                                 TextWrapping="Wrap"
+                                 AcceptsReturn="True"
+                                 Padding="8"/>
+
+                        <TextBlock Text="Droplets Reward" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="DropletsRewardBox"
+                                 Height="40"
+                                 FontSize="16"
+                                 Text="10"
+                                 Padding="8,0"/>
+
+                        <CheckBox x:Name="MissionActiveCheck"
+                                  Content="Mission is active"
+                                  IsChecked="True"
+                                  FontSize="16"
+                                  Foreground="#2E713D"
+                                  Margin="0,18,0,18"/>
+
+                        <Grid Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+
+                            <Button Grid.Column="0"
+                                    Content="Cancel"
+                                    Height="44"
+                                    Background="#FFD6D6"
+                                    Foreground="#B22222"
+                                    FontSize="17"
+                                    FontWeight="SemiBold"
+                                    BorderThickness="0"
+                                    Cursor="Hand"
+                                    Click="ClosePopup_Click"/>
+
+                            <Button Grid.Column="2"
+                                    Content="Save Mission"
+                                    Height="44"
+                                    Background="#3F8B50"
+                                    Foreground="White"
+                                    FontSize="17"
+                                    FontWeight="SemiBold"
+                                    BorderThickness="0"
+                                    Cursor="Hand"
+                                    Click="SaveMission_Click"/>
+                        </Grid>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
